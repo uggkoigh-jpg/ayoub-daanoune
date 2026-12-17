@@ -1,0 +1,6 @@
+{
+  "name": "خزانة الملاحف",
+  "description": "بوتيك رقمي تفاعلي فاخر للملاحف الصحراوية الأصيلة — تصفحي النيلة، الكاز، وملاحف المناسبات المطروزة داخل خزانة خشبية ثلاثية الرفوف مع عدسة تكبير وتجربة تسوق سلسة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

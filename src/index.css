@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  --sand-bg: #f6f1e9;
+  --sand-card: #faf6f0;
+  --sand-muted: #efe7da;
+  --sand-border: #dfd3c0;
+  --ink: #3d2b20;
+  --ink-soft: #6c5749;
+  --gold: #c59b4d;
+  --gold-light: #e7c982;
+  --gold-dark: #8e6c2e;
+  --wood-frame: #3d2b20;
+  --wood-frame-deep: #241810;
+  --wood-wall-light: #6b4b35;
+  --wood-wall-mid: #4c3424;
+  --wood-wall-dark: #2d1e14;
+  --wood-back-top: #322116;
+  --wood-back-bottom: #1d130c;
+  --rod-gradient: linear-gradient(
+    180deg,
+    #5f4519 0%,
+    var(--gold-dark) 14%,
+    var(--gold-light) 36%,
+    #fff0c2 46%,
+    var(--gold) 62%,
+    #6d501d 84%,
+    #36260b 100%
+  );
+  --rod-bracket: radial-gradient(
+    circle at 35% 30%,
+    #fff1c7 0%,
+    var(--gold-light) 26%,
+    var(--gold) 58%,
+    #5a4116 100%
+  );
+  --font-active-body: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --glass-blur: 22px;
+  --glass-bg-alpha: 0.78;
+  --glass-border-alpha: 0.56;
+  --ui-text-scale: 1;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-active-body);
+    font-size: calc(16px * var(--ui-text-scale));
+    background-color: var(--sand-bg);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-active-body);
+    background-color: var(--sand-bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-active-body);
+}
+
+.spring-transition {
+  transition-timing-function: var(--spring);
+}
+
+/* Apple Liquid Glass architectural surfaces */
+.liquid-glass {
+  background: rgba(250, 246, 240, var(--glass-bg-alpha));
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 12px 34px rgba(38, 25, 16, 0.12);
+}
+
+.liquid-glass-strong {
+  background: rgba(250, 246, 240, 0.88);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(1.45);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    0 24px 64px rgba(24, 15, 9, 0.24);
+}
+
+.liquid-glass-dark {
+  background: rgba(38, 25, 17, 0.82);
+  backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(1.4);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(1.4);
+  border: 1px solid rgba(255, 244, 224, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 42px rgba(12, 8, 5, 0.36);
+}
+
+/* Hide scrollbars while preserving smooth horizontal touch scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Rich realistic walnut/oak/ebony/champagne woodgrain subtle texture overlay */
+.wood-grain-v {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 200, 0.03) 0px,
+      rgba(255, 232, 200, 0.03) 2px,
+      rgba(0, 0, 0, 0.09) 2px,
+      rgba(0, 0, 0, 0.09) 5px,
+      transparent 5px,
+      transparent 11px,
+      rgba(0, 0, 0, 0.05) 11px,
+      rgba(0, 0, 0, 0.05) 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 160, 0.025) 0px,
+      rgba(255, 210, 160, 0.025) 7px,
+      transparent 7px,
+      transparent 19px
+    );
+}
+
+.wood-grain-h {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 232, 200, 0.03) 0px,
+    rgba(255, 232, 200, 0.03) 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 5px,
+    transparent 5px,
+    transparent 12px
+  );
+}
+
+/* Continuous Single Metallic Wardrobe Rod (brass / silver / matte-black driven via CSS variables) */
+.brass-rod {
+  background: var(--rod-gradient);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.54),
+    0 1px 2px rgba(255, 255, 255, 0.34) inset;
+}
+
+.brass-bracket {
+  background: var(--rod-bracket);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.62),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Subtle active playing equalizer bars */
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eqBounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-bar-2 {
+  animation: eqBounce 0.68s ease-in-out 0.18s infinite;
+  transform-origin: bottom;
+}
+.eq-bar-3 {
+  animation: eqBounce 0.82s ease-in-out 0.34s infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spring-transition,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
